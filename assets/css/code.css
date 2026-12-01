@@ -1,6 +1,6 @@
 /* Code blocks — solid secondary bg, rounded */
 pre {
-  background: #143A6E !important;
+  background: #18212E !important;
   border: none !important;
   border-radius: 8px;
   padding: 20px 20px 20px 24px !important;
@@ -11,7 +11,7 @@ pre {
 .code-toolbar {
   border: none !important;
   padding: 0 !important;
-  background: #143A6E;
+  background: #18212E;
   border-radius: 8px;
 }
 .code-toolbar pre {
@@ -26,13 +26,13 @@ pre[class*="language-"],
 .token.function-name,
 .token.deleted,
 .command-line-prompt > span:before {
-  color: #ccc !important;
+  color: #9AA8B8 !important;
 }
 
 /* Inline code — neutral secondary bg instead of accent-tinted */
 code, kbd {
-  background: #143A6E !important;
-  color: #e8e8e8 !important;
+  background: #18212E !important;
+  color: #E6EEF2 !important;
   border-radius: 5px;
 }
 pre code {

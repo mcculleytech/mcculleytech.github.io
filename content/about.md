@@ -5,11 +5,14 @@ title = 'about'
 +++
 
 <div style="display:flex; justify-content:center; margin-bottom:2rem;">
-  <img src="/img/trashpanda_logo.png" alt="trashpanda logo — raccoon with fork bomb mask and padlock" style="max-width:400px; width:100%;" />
+  <img src="/img/trashpanda_logo.svg" alt="trashpanda logo — raccoon with fork bomb mask and padlock" style="max-width:240px; width:100%;" />
 </div>
 
 ## overview
 A builder-operator by trade specializing in offensive security and linux system administration. I've been studying various technologies since 2018 primarily through my HomeLab and various online Cyber Training platforms like HackTheBox and TryHackMe. I've been working in IT professionally since May of 2021 getting my first job as a Junior Linux System Administrator. After two years in that position I transitioned into a SOC Analyst Role, and in February of 2025 moved into an Offensive Security Engineering position. This blog is I believe the third iteration of its kind. From Hugo to Ghost to Hugo again. Thanks for stopping by and I hope you find something informative here!
+
+## work with me
+If you'd like to contract some work, visit [Northbound Security](https://northboundsecurity.com/): penetration testing, threat modeling, detection engineering, and secure builds for businesses of every size.
 
 ## experience
 - Network Penetration Testing

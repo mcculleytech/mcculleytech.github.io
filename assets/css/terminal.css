@@ -1,6 +1,6 @@
 /* Terminal component */
 .tp-terminal {
-  background: #061F40;
+  background: #18212E;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   overflow: hidden;
@@ -9,36 +9,36 @@
   font-size: 0.875rem;
 }
 .tp-terminal__bar {
-  background: #143A6E;
+  background: #141B26;
   padding: 8px 12px;
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 0.7rem;
-  color: #8fa0b3;
+  color: #9AA8B8;
 }
 .tp-terminal__dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
 }
-.tp-terminal__dot--red    { background: #ff5c57; }
-.tp-terminal__dot--yellow { background: #f3f99d; }
-.tp-terminal__dot--green  { background: #5af78e; }
+.tp-terminal__dot--red    { background: #E5566A; }
+.tp-terminal__dot--yellow { background: #EBCB8B; }
+.tp-terminal__dot--green  { background: #8FD3A8; }
 .tp-terminal__title { margin-left: 8px; }
 .tp-terminal__body {
   padding: 14px 16px;
   line-height: 1.7;
   overflow-x: auto;
 }
-.tp-terminal__prompt { color: #5af78e; }
+.tp-terminal__prompt { color: #8FD3A8; }
 .tp-terminal__cmd    { color: #ffffff; }
-.tp-terminal__out    { color: #8fa0b3; }
-.tp-terminal__ok     { color: #5af78e; }
-.tp-terminal__warn   { color: #f3f99d; }
-.tp-terminal__err    { color: #ff5c57; }
+.tp-terminal__out    { color: #9AA8B8; }
+.tp-terminal__ok     { color: #8FD3A8; }
+.tp-terminal__warn   { color: #EBCB8B; }
+.tp-terminal__err    { color: #E5566A; }
 .tp-terminal__caret  {
-  border-right: 2px solid #5af78e;
+  border-right: 2px solid #8FD3A8;
   animation: tp-blink 1s step-end infinite;
 }
 @keyframes tp-blink { 50% { border-color: transparent; } }

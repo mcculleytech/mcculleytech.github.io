@@ -15,7 +15,7 @@ theme = "re-terminal"
   themeColor = "red"
 
   # if you set this to 0, only submenu trigger will be visible
-  showMenuItems = 3
+  showMenuItems = 4
 
   # show selector to switch language
   showLanguageSelector = false
@@ -110,6 +110,10 @@ theme = "re-terminal"
         identifier = "github"
         name = "github"
         url = "https://github.com/mcculleytech"
+      [[languages.en.menu.main]]
+        identifier = "northbound"
+        name = "northbound"
+        url = "https://northboundsecurity.com/"
 
 [markup]
   [markup.goldmark]

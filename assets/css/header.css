@@ -17,11 +17,11 @@
 
 /* Layered backgrounds — header/footer chrome */
 .header {
-  background: #061F40;
+  background: #05070B;
   padding: 20px 40px;
 }
 .footer {
-  background: #061F40;
+  background: #05070B;
   padding: 30px 40px;
 }
 
@@ -30,8 +30,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--accent);
-  color: color-mix(in srgb, var(--accent), var(--accent-contrast-color) 90%);
+  /* Outlined badge: dark fill, thin polaris border */
+  background: #141B26;
+  border: 1px solid var(--accent);
+  color: var(--accent);
   padding: 5px 10px;
   text-decoration: none;
   overflow: hidden;
@@ -43,33 +45,20 @@
   width: auto;
 }
 
-/* Typing animation */
+/* Static wordmark */
 .logo__text {
   white-space: nowrap;
-  overflow: hidden;
-  width: 0;
-  color: white;
+  color: var(--accent);
   letter-spacing: 0.06em;
-  border-right: 2px solid white;
-  animation: typing 1.5s steps(13) 0.5s forwards, blink 0.6s step-end infinite;
-}
-
-@keyframes typing {
-  to { width: calc(13ch + 13 * 0.06em); }
-}
-
-@keyframes blink {
-  50% { border-color: transparent; }
-  0%, 100% { border-color: white; }
 }
 
 /* Menu links — white default, red on hover only */
 .navigation-menu a,
 .menu a {
-  color: #e8e8e8 !important;
+  color: #E6EEF2 !important;
   text-decoration: none;
 }
 .navigation-menu a:hover,
 .menu a:hover {
-  color: #C8102E !important;
+  color: #7CC8D9 !important;
 }

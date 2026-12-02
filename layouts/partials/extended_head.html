@@ -5,7 +5,7 @@
      phone kept rendering the pre-deploy CSS for minutes after a fix shipped —
      the fix looked absent. Font URLs inside these files are absolute
      (/fonts/…), so fingerprinting and concatenation cannot break them. -->
-{{ range (slice "fonts" "typography" "code" "header" "post" "terminal" "tables" "microblog") }}
+{{ range (slice "fonts" "typography" "code" "header" "post" "terminal" "tables" "microblog" "vapor") }}
   {{ with resources.Get (printf "css/%s.css" .) }}
     {{ $f := . | fingerprint }}
     <link rel="stylesheet" href="{{ $f.RelPermalink }}" integrity="{{ $f.Data.Integrity }}">
@@ -13,7 +13,8 @@
 {{ end }}
 
 <style>
-/* Polar void palette (from the Northbound Security design): void canvas, polaris accent, slate secondary */
+/* Polar void palette (from the Northbound Security design): void canvas, polaris accent, slate secondary.
+   The 16-bit backdrop (vapor.css / vapor.js) reads these same tokens. */
 html:root {
   /* Theme-required hooks (re-terminal expects these) */
   --accent: #7CC8D9;
@@ -26,6 +27,11 @@ html:root {
   --tp-accent: #7CC8D9;
   --tp-accent-deep: #5FA8B9;
   --tp-accent-soft: rgba(124, 200, 217, 0.12);
+
+  /* Signal red — three shades, used sparingly (prompts, markers, P1) */
+  --tp-red: #E5566A;
+  --tp-red-deep: #B8404F;
+  --tp-red-soft: rgba(229, 86, 106, 0.12);
 
   /* Slate secondary — three shades, feature-emphasis */
   --tp-accent-blue: #64768C;
@@ -40,61 +46,5 @@ html:root {
   --tp-divider: #222D3D;
 }
 
-#particles {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
 </style>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-  var canvas = document.createElement('canvas');
-  canvas.id = 'particles';
-  document.body.appendChild(canvas);
-  var ctx = canvas.getContext('2d');
-  var particles = [];
-  var count = 60;
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  for (var i = 0; i < count; i++) {
-    particles.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.5 + 0.5,
-      dx: (Math.random() - 0.5) * 0.3,
-      dy: (Math.random() - 0.5) * 0.3,
-      o: Math.random() * 0.4 + 0.1
-    });
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (var i = 0; i < particles.length; i++) {
-      var p = particles[i];
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,' + p.o + ')';
-      ctx.fill();
-      p.x += p.dx;
-      p.y += p.dy;
-      if (p.x < 0) p.x = canvas.width;
-      if (p.x > canvas.width) p.x = 0;
-      if (p.y < 0) p.y = canvas.height;
-      if (p.y > canvas.height) p.y = 0;
-    }
-    requestAnimationFrame(draw);
-  }
-  draw();
-});
-</script>

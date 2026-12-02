@@ -2,7 +2,7 @@
 pre {
   background: #18212E !important;
   border: none !important;
-  border-radius: 8px;
+  border-radius: 0;
   padding: 20px 20px 20px 24px !important;
   margin: 40px 0 !important;
 }
@@ -12,7 +12,7 @@ pre {
   border: none !important;
   padding: 0 !important;
   background: #18212E;
-  border-radius: 8px;
+  border-radius: 0;
 }
 .code-toolbar pre {
   margin: 0 !important;
@@ -33,7 +33,7 @@ pre[class*="language-"],
 code, kbd {
   background: #18212E !important;
   color: #E6EEF2 !important;
-  border-radius: 5px;
+  border-radius: 0;
 }
 pre code {
   background: none !important;

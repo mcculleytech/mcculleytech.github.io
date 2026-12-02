@@ -1,0 +1,9 @@
+{{/* Fixed, non-interactive 16-bit backdrop. Canvases are painted by
+     assets/js/vapor.js; the horizon line, grid floor and scanlines are pure
+     CSS (assets/css/vapor.css) so the scene still reads without JS. */}}
+<div class="vapor" aria-hidden="true">
+  <canvas class="vapor__sky"></canvas>
+  <canvas class="vapor__stars"></canvas>
+  <div class="vapor__horizon"></div>
+  <div class="vapor__floor"><div class="vapor__grid"></div></div>
+</div>

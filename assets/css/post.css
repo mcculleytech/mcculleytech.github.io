@@ -12,18 +12,18 @@
 .post-cover {
   border: none !important;
   padding: 0 !important;
-  border-radius: 8px;
+  border-radius: 0;
   overflow: hidden;
 }
 .post-cover img {
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 /* Table of contents panel */
 .table-of-contents {
   background: #141B26;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  border-radius: 0;
   padding: 16px 24px;
   margin: 24px 0;
 }
@@ -39,7 +39,7 @@
 .post-tags a {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 2px 12px;
   font-size: 0.8rem;
   color: #9AA8B8 !important;
@@ -58,7 +58,7 @@
   margin: 2rem 0;
   background: color-mix(in srgb, var(--accent), transparent 90%);
   font-size: 0.9rem;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .ai-disclaimer p {

@@ -20,7 +20,7 @@
 .microblog-sidebar {
   background: #141B26;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 0;
   padding: 16px 20px;
   position: sticky;
   top: 24px;
@@ -276,6 +276,6 @@
   }
   .microblog-sidebar__list::-webkit-scrollbar-thumb {
     background: rgba(255, 255, 255, 0.15);
-    border-radius: 2px;
+    border-radius: 0;
   }
 }

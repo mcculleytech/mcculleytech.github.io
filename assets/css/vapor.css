@@ -1,0 +1,500 @@
+/* ============================================================================
+   16-bit vaporwave layer.
+   Inspired by the Northbound Security landing page: hard offset shadows,
+   framed panels, a stepped aurora skyline and a receding grid floor. Display
+   text stays JetBrains Mono (the pixel face was tried and dropped as too heavy). Colors stay inside the polar void palette declared in
+   layouts/partials/extended_head.html (--tp-*). Everything here is additive;
+   the backdrop lives in layouts/partials/vapor-bg.html + assets/js/vapor.js.
+   ========================================================================== */
+
+:root {
+  --px-font: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --px-frame: #E6EEF2;                      /* light frame, like the inspo panel */
+  --px-frame-dim: rgba(230, 238, 242, 0.14);
+  --px-shadow: #05070B;                     /* hard offset shadow color */
+  --px-grid: rgba(124, 200, 217, 0.32);
+  --px-glow: rgba(124, 200, 217, 0.5);
+  --px-red-glow: rgba(229, 86, 106, 0.45);
+  --px-panel: rgba(20, 27, 38, 0.84);       /* --tp-bg-secondary at 84% */
+  --px-panel-deep: rgba(9, 12, 18, 0.88);   /* --tp-bg at 88% */
+  --tp-muted: #9AA8B8;
+  --tp-ok: #8FD3A8;
+  --tp-warn: #EBCB8B;
+}
+
+/* ---------------------------------------------------------------- backdrop */
+.vapor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    #05070B 0%,
+    #090C12 38%,
+    #141B26 58%,
+    #1C2534 60%,
+    #090C12 61%,
+    #05070B 100%);
+}
+.vapor__sky,
+.vapor__stars {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 61%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.vapor__horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 61%;
+  height: 2px;
+  background: var(--tp-accent);
+  opacity: 0.8;
+  box-shadow: 0 0 10px var(--tp-accent), 0 0 36px var(--px-glow);
+}
+.vapor__horizon::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 26px;
+  background: linear-gradient(180deg, transparent, var(--tp-red-soft) 55%, rgba(229, 86, 106, 0.28));
+}
+.vapor__floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 61%;
+  bottom: 0;
+  overflow: hidden;
+  perspective: 380px;
+  perspective-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 100%);
+}
+.vapor__grid {
+  position: absolute;
+  left: -50%;
+  top: 0;
+  width: 200%;
+  height: 260%;
+  transform-origin: 50% 0;
+  transform: rotateX(64deg);
+  background-image:
+    linear-gradient(90deg, var(--px-grid) 0 2px, transparent 2px),
+    linear-gradient(180deg, var(--px-grid) 0 2px, transparent 2px);
+  background-size: 72px 72px;
+  animation: vapor-floor 5s linear infinite;
+}
+@keyframes vapor-floor {
+  from { background-position: 0 0; }
+  to   { background-position: 0 72px; }
+}
+
+/* CRT scanlines + vignette, above everything, faint. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.35) 100%),
+    repeating-linear-gradient(0deg, rgba(5, 7, 11, 0.16) 0 1px, transparent 1px 3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vapor__grid { animation: none; }
+}
+
+/* The full-bleed header bar below uses 100vw, which can exceed the layout
+   width when a classic scrollbar is present. Clip instead of scrolling. */
+html {
+  overflow-x: hidden;
+}
+
+/* Content sits above the backdrop. */
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------ header */
+/* Full-bleed dark bar behind the header, drawn with a pseudo so the theme's
+   centered container math stays untouched. Offsets cancel .container padding. */
+.header::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  bottom: -16px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: rgba(5, 7, 11, 0.86);
+  border-bottom: 2px solid var(--tp-divider);
+  z-index: -1;
+}
+@media (max-width: 684px) {
+  .header::before { top: -20px; }
+}
+
+.logo {
+  background: transparent;
+  border: none;
+  padding: 0;
+  gap: 12px;
+}
+.logo__img {
+  height: 2.4em;
+  image-rendering: auto;
+}
+.logo__wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.logo__text {
+  font-family: var(--px-font) !important;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #FFFFFF;
+  letter-spacing: 0.02em;
+  text-shadow: 2px 2px 0 var(--px-shadow);
+}
+.logo__sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tp-accent);
+}
+
+/* Keep the menu on one row beside the logo on the 864px pages; the theme's
+   phone breakpoint hides this desktop list anyway. */
+.navigation-menu {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.navigation-menu__inner {
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+.navigation-menu__inner > li:not(:last-of-type) {
+  margin-right: 18px;
+}
+
+.navigation-menu__inner > li > a {
+  color: var(--tp-muted) !important;
+  font-size: 0.95rem;
+  padding: 6px 2px;
+}
+.navigation-menu__inner > li > a:hover {
+  color: #FFFFFF !important;
+}
+.navigation-menu__inner > li.active > a {
+  color: #FFFFFF !important;
+}
+.navigation-menu__inner > li.active > a::before {
+  content: "\25B8\00a0";
+  color: var(--tp-red);
+}
+
+/* -------------------------------------------------------------- primitives */
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  font-family: var(--px-font);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  text-decoration: none !important;
+  text-transform: lowercase;
+  color: var(--px-frame) !important;
+  background: var(--tp-bg-secondary);
+  border: 3px solid var(--px-frame);
+  padding: 13px 20px;
+  box-shadow: 4px 4px 0 var(--px-shadow);
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2), background 80ms;
+}
+.px-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--px-shadow);
+}
+.px-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--px-shadow);
+}
+.px-btn--primary {
+  color: var(--px-shadow) !important;
+  background: var(--tp-accent);
+  box-shadow: 4px 4px 0 var(--px-shadow), 0 0 18px var(--px-glow);
+}
+.px-btn--primary:hover {
+  background: #8FD6E6;
+  box-shadow: 6px 6px 0 var(--px-shadow), 0 0 22px var(--px-glow);
+}
+.px-btn--primary::before {
+  content: "\25B8";
+}
+
+.px-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--px-font);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-decoration: none !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tp-muted) !important;
+  background: var(--px-panel);
+  border: 2px solid var(--px-frame-dim);
+  padding: 9px 14px;
+  box-shadow: 3px 3px 0 var(--px-shadow);
+  transition: border-color 80ms, color 80ms;
+}
+.px-chip:hover {
+  color: #FFFFFF !important;
+  border-color: var(--tp-red);
+  box-shadow: 3px 3px 0 var(--px-shadow), 0 0 10px var(--px-red-glow);
+}
+.px-chip b { font-weight: 700; }
+.px-chip--p1 b { color: var(--tp-red); }
+.px-chip--p2 b { color: var(--tp-ok); }
+.px-chip--p3 b { color: var(--tp-warn); }
+
+.px-prompt {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--tp-red);
+  margin: 0 0 10px -8px;
+  padding: 4px 10px 4px 8px;
+  letter-spacing: 0.04em;
+  /* Dark backing so the line reads over the aurora band. */
+  background: rgba(5, 7, 11, 0.82);
+  border-left: 3px solid var(--tp-red);
+  text-shadow: 1px 1px 0 var(--px-shadow);
+}
+.px-prompt::before {
+  content: "\203A\00a0";
+}
+
+/* ---------------------------------------------------------- section header */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 48px 0 28px;
+  scroll-margin-top: 24px;
+}
+.section-head__title {
+  font-family: var(--px-font);
+  font-weight: 700;
+  font-size: 1.75rem;
+  letter-spacing: 0.04em;
+  margin: 0;
+  color: #FFFFFF;
+  text-shadow: 3px 3px 0 var(--px-shadow), 0 0 12px var(--px-glow);
+}
+.section-head__chips {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ------------------------------------------------------------- post cards */
+.posts .post.on-list {
+  background: var(--px-panel);
+  border: 2px solid var(--px-frame-dim);
+  box-shadow: 5px 5px 0 var(--px-shadow);
+  padding: 26px 30px 22px;
+  margin: 0 0 28px;
+  transition: border-color 100ms;
+}
+.posts .post.on-list:not(:last-of-type) {
+  border-bottom: 2px solid var(--px-frame-dim);
+}
+.posts .post.on-list:hover {
+  border-color: var(--tp-red);
+  box-shadow: 5px 5px 0 var(--px-shadow), 0 0 14px var(--px-red-glow);
+}
+.posts .post.on-list .post-title {
+  font-family: var(--px-font);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+.posts .post.on-list .post-content {
+  margin-top: 18px;
+  color: var(--tp-muted);
+}
+.posts .post.on-list .post-content p { margin-bottom: 0; }
+
+a.read-more,
+a.read-more:hover,
+a.read-more:active {
+  font-family: var(--px-font);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--tp-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 18px 0 0;
+}
+a.read-more::before {
+  content: "\25B8\00a0";
+  color: var(--tp-red);
+}
+a.read-more:hover { color: var(--tp-red); }
+
+.post-tags a {
+  font-family: var(--px-font);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  background: rgba(9, 12, 18, 0.6);
+}
+
+/* ---------------------------------------------------------- single panels */
+/* Article bodies, list pages and the notes feed get a framed panel so prose
+   stays legible over the grid floor. */
+.content > .post:not(.on-list),
+.content > .index-content,
+.content > .terms,
+.content > .micro-list,
+.content > .micro-entry--single {
+  background: var(--px-panel-deep);
+  border: 2px solid var(--px-frame-dim);
+  box-shadow: 6px 6px 0 var(--px-shadow);
+  padding: 32px 40px;
+  margin-top: 40px;
+}
+@media (max-width: 684px) {
+  .content > .post:not(.on-list),
+  .content > .index-content,
+  .content > .terms,
+  .content > .micro-list,
+  .content > .micro-entry--single {
+    padding: 22px 20px;
+    margin-top: 24px;
+  }
+}
+.content > .post:not(.on-list) .post-title {
+  font-family: var(--px-font);
+  font-weight: 700;
+  font-size: 1.9rem;
+  line-height: 1.35;
+  text-shadow: 3px 3px 0 var(--px-shadow), 0 0 12px var(--px-glow);
+}
+@media (max-width: 684px) {
+  .content > .post:not(.on-list) .post-title { font-size: 1.35rem; }
+}
+.table-of-contents {
+  border: 2px solid var(--px-frame-dim);
+}
+.table-of-contents h2 {
+  font-family: var(--px-font);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tp-red);
+  margin-top: 0;
+}
+pre, .code-toolbar {
+  border: 1px solid var(--tp-divider) !important;
+}
+
+/* ----------------------------------------------------------------- sidebar */
+.microblog-sidebar {
+  background: var(--px-panel);
+  border: 2px solid var(--px-frame-dim);
+  box-shadow: 5px 5px 0 var(--px-shadow);
+  padding: 0 20px 16px;
+}
+.microblog-sidebar__header {
+  margin: 0 -20px 12px;
+  padding: 10px 20px;
+  background: rgba(5, 7, 11, 0.7);
+  border-bottom: 2px solid var(--px-frame-dim);
+}
+.microblog-sidebar__prompt {
+  font-family: var(--px-font);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.microblog-sidebar__prompt::before {
+  content: "[\2713] ";
+  color: var(--tp-ok);
+}
+
+/* -------------------------------------------------------------- notes list */
+.micro-list__header {
+  margin-top: 40px;
+}
+.micro-list__header h1 {
+  font-family: var(--px-font);
+  font-weight: 700;
+  font-size: 2rem;
+  text-shadow: 3px 3px 0 var(--px-shadow), 0 0 12px var(--px-glow);
+}
+.micro-list__description {
+  color: var(--tp-red);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+.micro-list__description::before {
+  content: "\203A\00a0";
+}
+
+/* -------------------------------------------------------------- pagination */
+.pagination .button,
+.pagination a.button {
+  font-family: var(--px-font);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--px-frame) !important;
+  background: var(--tp-bg-secondary);
+  border: 2px solid var(--px-frame);
+  box-shadow: 3px 3px 0 var(--px-shadow);
+  padding: 10px 16px;
+}
+.pagination .button:hover {
+  background: var(--tp-bg-elevated);
+}
+
+/* ------------------------------------------------------------------ footer */
+.footer {
+  opacity: 1;
+  background: transparent;
+  border-top: 2px solid var(--tp-divider);
+  margin-top: 40px;
+  color: var(--tp-muted);
+  font-size: 0.85rem;
+}
+.footer .copyright--user::before {
+  content: "$\00a0";
+  color: var(--tp-ok);
+}
+.footer .copyright--user::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 6px;
+  vertical-align: text-bottom;
+  background: var(--tp-ok);
+  animation: tp-blink 1s step-end infinite;
+}

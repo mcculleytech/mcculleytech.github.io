@@ -17,11 +17,11 @@
 
 /* Layered backgrounds — header/footer chrome */
 .header {
-  background: #05070B;
+  background: transparent; /* dark bar drawn by .header::before in vapor.css */
   padding: 20px 40px;
 }
 .footer {
-  background: #05070B;
+  background: transparent; /* dark bar drawn by .header::before in vapor.css */
   padding: 30px 40px;
 }
 
@@ -37,7 +37,7 @@
   padding: 5px 10px;
   text-decoration: none;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .logo__img {

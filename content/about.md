@@ -4,8 +4,19 @@ draft = false
 title = 'about'
 +++
 
-<div style="display:flex; justify-content:center; margin-bottom:2rem;">
-  <img src="/img/trashpanda_logo.svg" alt="trashpanda logo — raccoon with fork bomb mask and padlock" style="max-width:240px; width:100%;" />
+<div class="about-marks">
+  <figure>
+    <img src="/img/raccoon-sysadmin.png" alt="trashpanda sysadmin mark — hooded raccoon in a cyan hexagon with circuit traces and a shell prompt" loading="lazy" />
+    <figcaption>sysadmin</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/raccoon-offsec.png" alt="trashpanda offsec mark — hooded raccoon with an open padlock and cyan corner brackets" loading="lazy" />
+    <figcaption>offsec</figcaption>
+  </figure>
+  <figure>
+    <img src="/img/raccoon-tech.png" alt="trashpanda mark — hooded raccoon with fork-bomb mask and padlock" loading="lazy" />
+    <figcaption>tech</figcaption>
+  </figure>
 </div>
 
 ## overview

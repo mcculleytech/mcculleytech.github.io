@@ -1,3 +1,16 @@
+/* Desktop column. The theme centers everything at 864px, which reads skinny
+   on a wide screen once the article sits in a framed panel. Widen the column
+   for article, list, and notes pages; the homepage sets its own width in
+   microblog.css (1180px, two columns). Phones fall back to the theme width. */
+.container.center {
+  max-width: 1100px;
+}
+@media (max-width: 900px) {
+  .container.center {
+    max-width: 864px;
+  }
+}
+
 /* Post title — clean, no dotted border */
 .post-title {
   color: var(--tp-fg-variant) !important;

@@ -5,17 +5,17 @@ title = 'about'
 +++
 
 <div class="about-marks">
-  <figure>
+  <figure class="about-marks__item">
     <img src="/img/raccoon-sysadmin.png" alt="trashpanda sysadmin mark — hooded raccoon in a cyan hexagon with circuit traces and a shell prompt" loading="lazy" />
-    <figcaption>sysadmin</figcaption>
+    <span class="about-marks__label">sysadmin</span>
   </figure>
-  <figure>
+  <figure class="about-marks__item">
     <img src="/img/raccoon-offsec.png" alt="trashpanda offsec mark — hooded raccoon with an open padlock and cyan corner brackets" loading="lazy" />
-    <figcaption>offsec</figcaption>
+    <span class="about-marks__label">offsec</span>
   </figure>
-  <figure>
+  <figure class="about-marks__item">
     <img src="/img/raccoon-tech.png" alt="trashpanda mark — hooded raccoon with fork-bomb mask and padlock" loading="lazy" />
-    <figcaption>tech</figcaption>
+    <span class="about-marks__label">tech</span>
   </figure>
 </div>
 

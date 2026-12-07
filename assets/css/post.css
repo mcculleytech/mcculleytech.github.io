@@ -116,7 +116,7 @@
    one per facet of the content. Stays a single row on phones too. */
 .about-marks {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* equal columns even if a label is wide */
   gap: 24px;
   max-width: 720px;
   margin: 8px auto 40px;
@@ -134,22 +134,25 @@
   box-shadow: 4px 4px 0 var(--px-shadow);
   background: var(--tp-bg);
 }
-.about-marks figcaption {
-  /* the theme paints figcaptions as accent-filled bars; these are plain labels */
-  background: transparent !important;
-  color: var(--tp-fg-secondary) !important;
-  padding: 0 !important;
-  margin-top: 10px;
+.about-marks__label {
+  /* a span, not a figcaption: the theme paints figcaptions as accent bars */
+  display: block;
+  margin-top: 12px;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 0.75rem !important;
+  font-size: 0.95rem;
+  font-weight: 700;
   letter-spacing: 0.06em;
+  color: var(--tp-fg);
+  text-shadow: 2px 2px 0 var(--px-shadow);
   white-space: nowrap;
 }
-.about-marks figcaption::before {
+.about-marks__label::before {
   content: "~$ ";
-  color: var(--tp-accent-blue);
+  color: var(--tp-accent);
+  font-weight: 400;
 }
 @media (max-width: 684px) {
   .about-marks { gap: 12px; }
+  .about-marks__label { font-size: 0.8rem; letter-spacing: 0.03em; }
 }

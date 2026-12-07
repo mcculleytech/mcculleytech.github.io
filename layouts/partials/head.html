@@ -1,6 +1,10 @@
-{{/* Site override of the theme head partial. Only change: transpiler libsass -> dartsass.
-   Hugo v0.170 removed libsass; CI (hugo.yaml) already installs Dart Sass, so this
-   builds the same everywhere. Keep in sync with themes/re-terminal/layouts/partials/head.html. */}}
+{{/* Site override of the theme head partial. Changes from the theme:
+   - transpiler libsass -> dartsass (Hugo v0.170 removed libsass; CI installs Dart Sass).
+   - theme stylesheets and favicons link by RelPermalink / relURL, not absolute URLs, so a
+     `hugo server` preview reached over the LAN or tailnet still loads its CSS (absolute
+     links point at whatever host Hugo thinks it is, usually localhost). og:image stays
+     absolute because social scrapers need it.
+   Keep in sync with themes/re-terminal/layouts/partials/head.html. */}}
 <meta http-equiv="content-type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="{{ if .IsHome }}{{ $.Site.Params.Subtitle }}{{ else if .Description}}{{ .Description | plainify }}{{ else }}{{ .Summary | plainify }}{{ end }}" />
@@ -24,14 +28,14 @@
   {{ $localCss := slice $localColorCss $defaultStyles | resources.Concat (printf "css/%s-local.scss" .Params.color) }}
   {{ $options := (dict "transpiler" "dartsass") }}
   {{ $localColorStyles := $localCss | css.Sass $options }}
-  <link rel="stylesheet" href="{{ $localColorStyles.Permalink }}">
+  <link rel="stylesheet" href="{{ $localColorStyles.RelPermalink }}">
 {{ else }}
   <!-- Theme Variables -->
   {{ $colorCss := resources.Get (printf "css/color/%s.scss" ($.Site.Params.ThemeColor | default "blue")) }}
   {{ $css := slice $colorCss $defaultStyles | resources.Concat "css/base.scss" }}
   {{ $options := (dict "transpiler" "dartsass" "targetPath" "styles.css" "outputStyle" "compressed" "enableSourceMap" true "precision" 6 "includePaths" (slice "node_modules")) }}
   {{ $styles := $css | css.Sass $options }}
-  <link rel="stylesheet" href="{{ $styles.Permalink }}">
+  <link rel="stylesheet" href="{{ $styles.RelPermalink }}">
 {{ end }}
 
 <!-- Custom CSS to override theme properties (/static/style.css) -->
@@ -41,9 +45,9 @@
 
 <!-- Icons: lock-free framed mask from the design system (assets/logos/tp-min-mask.svg).
      SVG for modern tabs, 32px PNG fallback, 180px for iOS home screens. -->
-<link rel="icon" type="image/svg+xml" href="{{ "img/favicon.svg" | absURL }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ "img/favicon-32.png" | absURL }}">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ "img/apple-touch-icon.png" | absURL }}">
+<link rel="icon" type="image/svg+xml" href="{{ "img/favicon.svg" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "img/favicon-32.png" | relURL }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "img/apple-touch-icon.png" | relURL }}">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary" />

@@ -62,3 +62,21 @@
 .menu a:hover {
   color: var(--tp-accent) !important;
 }
+
+/* Phone header: the row layout above keeps logo + "Menu" side by side, so give
+   the row back the 40px it loses to the desktop padding, and hang the dropdown
+   from the trigger's right edge so it cannot run off screen. */
+@media (max-width: 684px) {
+  .header {
+    padding: 20px 16px;
+  }
+  .menu--mobile .menu__dropdown {
+    left: auto;
+    right: 0;
+  }
+  /* "offsec // homelab // notes" + the Menu button overflow a 390px row;
+     the tagline is decorative, the button is not. */
+  .logo__sub {
+    display: none;
+  }
+}

@@ -5,7 +5,7 @@
      phone kept rendering the pre-deploy CSS for minutes after a fix shipped —
      the fix looked absent. Font URLs inside these files are absolute
      (/fonts/…), so fingerprinting and concatenation cannot break them. -->
-{{ range (slice "fonts" "typography" "code" "header" "post" "terminal" "tables" "microblog" "vapor") }}
+{{ range (slice "tokens" "fonts" "typography" "code" "header" "post" "terminal" "tables" "microblog" "vapor") }}
   {{ with resources.Get (printf "css/%s.css" .) }}
     {{ $f := . | fingerprint }}
     <link rel="stylesheet" href="{{ $f.RelPermalink }}" integrity="{{ $f.Data.Integrity }}">
@@ -13,38 +13,15 @@
 {{ end }}
 
 <style>
-/* Polar void palette (from the Northbound Security design): void canvas, polaris accent, slate secondary.
-   The 16-bit backdrop (vapor.css / vapor.js) reads these same tokens. */
+/* Theme hooks. re-terminal reads these five; everything else is a --tp-* token
+   from assets/css/tokens.css (copied from the trashpanda design system).
+   html:root outranks the theme's :root so the Polar Void values win. */
 html:root {
-  /* Theme-required hooks (re-terminal expects these) */
-  --accent: #7CC8D9;
-  --background: #090C12;
-  --color: #E6EEF2;
-  --menu-color: #E6EEF2;
-  --border-color: rgba(255, 255, 255, 0.1);
-
-  /* Polaris accent — three shades */
-  --tp-accent: #7CC8D9;
-  --tp-accent-deep: #5FA8B9;
-  --tp-accent-soft: rgba(124, 200, 217, 0.12);
-
-  /* Signal red — three shades, used sparingly (prompts, markers, P1) */
-  --tp-red: #E5566A;
-  --tp-red-deep: #B8404F;
-  --tp-red-soft: rgba(229, 86, 106, 0.12);
-
-  /* Slate secondary — three shades, feature-emphasis */
-  --tp-accent-blue: #64768C;
-  --tp-accent-blue-deep: #4A5A6E;
-  --tp-accent-blue-soft: rgba(100, 118, 140, 0.12);
-
-  /* Canvas — polar void family */
-  --tp-bg: #090C12;
-  --tp-bg-secondary: #141B26;
-  --tp-bg-header: #05070B;
-  --tp-bg-elevated: #18212E;
-  --tp-divider: #222D3D;
+  --accent: var(--tp-accent);
+  --background: var(--tp-bg);
+  --color: var(--tp-fg);
+  --menu-color: var(--tp-fg);
+  --border-color: var(--tp-border);
 }
-
 </style>
 

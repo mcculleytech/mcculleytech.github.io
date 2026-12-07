@@ -1,6 +1,6 @@
 /* Post title — clean, no dotted border */
 .post-title {
-  color: #ffffff !important;
+  color: var(--tp-fg-variant) !important;
   border-bottom: none !important;
   padding-bottom: 0 !important;
 }
@@ -21,8 +21,8 @@
 
 /* Table of contents panel */
 .table-of-contents {
-  background: #141B26;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--tp-bg-secondary);
+  border: 1px solid var(--tp-border);
   border-radius: 0;
   padding: 16px 24px;
   margin: 24px 0;
@@ -38,17 +38,17 @@
 }
 .post-tags a {
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--tp-border);
   border-radius: 0;
   padding: 2px 12px;
   font-size: 0.8rem;
-  color: #9AA8B8 !important;
+  color: var(--tp-fg-secondary) !important;
   text-decoration: none !important;
   transition: color 120ms cubic-bezier(0.4, 0, 0.2, 1), border-color 120ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 .post-tags a:hover {
-  color: #7CC8D9 !important;
-  border-color: #7CC8D9;
+  color: var(--tp-accent) !important;
+  border-color: var(--tp-accent);
 }
 
 /* AI disclaimer */
@@ -67,34 +67,34 @@
 
 /* Dial back red — meta, list markers, footnotes should be muted, not accent */
 .post-meta {
-  color: #9AA8B8 !important;
+  color: var(--tp-fg-secondary) !important;
 }
 .post-meta .post-date,
 .post-meta .post-author {
-  color: #9AA8B8 !important;
+  color: var(--tp-fg-secondary) !important;
 }
 .post-meta > *:not(:first-child)::before {
-  color: #64768C !important;
+  color: var(--tp-accent-blue) !important;
 }
 
 /* Ordered list numbers — muted instead of accent */
 .post ol > li::before {
-  color: #9AA8B8 !important;
+  color: var(--tp-fg-secondary) !important;
 }
 /* Unordered list dashes */
 .post ul li:not(:empty)::before {
-  color: #9AA8B8 !important;
+  color: var(--tp-fg-secondary) !important;
 }
 
 /* Footnotes */
 .footnotes {
-  color: #9AA8B8 !important;
+  color: var(--tp-fg-secondary) !important;
 }
 
 /* Post list titles — white, red only on hover */
 .post-title a {
-  color: #ffffff !important;
+  color: var(--tp-fg-variant) !important;
 }
 .post-title a:hover {
-  color: #7CC8D9 !important;
+  color: var(--tp-accent) !important;
 }

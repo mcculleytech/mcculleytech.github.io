@@ -35,8 +35,7 @@ theme = "re-terminal"
   # If you use git, you can set `enableGitInfo` to `true` and then post will automatically get the last updated
   showLastUpdated = false
 
-  # set a custom favicon (default is a `themeColor` square)
-  favicon = "img/favicon.png"
+  # favicon links are set in layouts/partials/head.html (svg + png + apple-touch-icon)
 
   # Provide a string as a prefix for the last update date. By default, it looks like this: 2020-xx-xx [Updated: 2020-xx-xx] :: Author
   # updatedDatePrefix = "Updated"

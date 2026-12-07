@@ -1,12 +1,12 @@
 /* Tables — subtler borders, no accent red */
 table, th, td {
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid var(--tp-border) !important;
   border-collapse: collapse;
 }
 th {
-  color: #ffffff !important;
-  background: #141B26;
+  color: var(--tp-fg-variant) !important;
+  background: var(--tp-bg-secondary);
 }
 td {
-  color: #E6EEF2;
+  color: var(--tp-fg);
 }

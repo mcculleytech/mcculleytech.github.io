@@ -1,0 +1,79 @@
+/* Polar Void design tokens.
+   Copied from the trashpanda design system (github.com/mcculleytech/trashpanda-design-system, tokens.css @ a1d3824).
+   One-way sync: edit tokens.json there, regenerate, and copy the two :root blocks back here.
+   The @font-face rules and type utility classes are left out on purpose; fonts.css declares the
+   faces with absolute /fonts paths, and the theme does not use the .h1/.prose helpers. */
+:root, [data-theme="dark"] {
+  --tp-accent: #7CC8D9;
+  --tp-accent-deep: #5FA8B9;
+  --tp-accent-bright: #8FD6E6;
+  --tp-accent-soft: rgba(124, 200, 217, 0.12);
+  --tp-red: #E5566A;
+  --tp-red-deep: #B8404F;
+  --tp-red-soft: rgba(229, 86, 106, 0.12);
+  --tp-accent-blue: #64768C;
+  --tp-accent-blue-deep: #4A5A6E;
+  --tp-accent-blue-soft: rgba(100, 118, 140, 0.12);
+  --tp-bg: #090C12;
+  --tp-bg-secondary: #141B26;
+  --tp-bg-header: #05070B;
+  --tp-bg-elevated: #18212E;
+  --tp-fg: #E6EEF2;
+  --tp-fg-variant: #ffffff;
+  --tp-fg-soft: #C9D3DC;
+  --tp-fg-secondary: #9AA8B8;
+  --tp-fg-tertiary: var(--tp-accent-blue);
+  --tp-border: rgba(255, 255, 255, 0.1);
+  --tp-border-strong: rgba(255, 255, 255, 0.2);
+  --tp-divider: #222D3D;
+  --tp-success: #8FD3A8;
+  --tp-warning: #EBCB8B;
+  --tp-danger: var(--tp-red);
+  --tp-info: var(--tp-accent);
+  --tp-bg-light: #ffffff;
+  --tp-bg-secondary-light: #eaeaea;
+  --tp-fg-light: #222222;
+  --px-frame: #E6EEF2;
+  --px-frame-dim: rgba(230, 238, 242, 0.14);
+  --px-shadow: #05070B;
+  --px-grid: rgba(124, 200, 217, 0.32);
+  --px-glow: rgba(124, 200, 217, 0.5);
+  --px-red-glow: rgba(229, 86, 106, 0.45);
+  --px-panel: rgba(20, 27, 38, 0.84);
+  --px-panel-deep: rgba(9, 12, 18, 0.88);
+  --tp-aurora-slate: rgba(100, 118, 140, 0.45);
+  --tp-aurora-cyan: rgba(124, 200, 217, 0.34);
+  --tp-aurora-green: rgba(143, 211, 168, 0.30);
+  --tp-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --tp-shadow-2: 0 4px 6px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
+  --tp-shadow-px-sm: 3px 3px 0 #05070B;
+  --tp-shadow-px-md: 4px 4px 0 #05070B;
+  --tp-shadow-px-lg: 5px 5px 0 #05070B;
+  --tp-shadow-px-xl: 6px 6px 0 #05070B;
+  --tp-shadow-accent: 0 0 0 2px rgba(124, 200, 217, 0.35);
+  --tp-glow-terminal: 0 0 12px rgba(143, 211, 168, 0.25);
+  --tp-glow-red: 0 0 10px rgba(229, 86, 106, 0.45);
+}
+:root {
+  --tp-space-0: 0;
+  --tp-space-1: 4px;
+  --tp-space-2: 8px;
+  --tp-space-3: 12px;
+  --tp-space-4: 16px;
+  --tp-space-5: 20px;
+  --tp-space-6: 24px;
+  --tp-space-8: 32px;
+  --tp-space-10: 40px;
+  --tp-space-12: 48px;
+  --tp-space-16: 64px;
+  --tp-radius-sm: 0px;
+  --tp-radius-md: 2px;
+  --tp-radius-lg: 2px;
+  --tp-radius-xl: 4px;
+  --tp-radius-pill: 2px;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  --font-serif: Georgia, serif;
+}

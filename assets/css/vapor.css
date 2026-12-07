@@ -2,24 +2,15 @@
    16-bit vaporwave layer.
    Inspired by the Northbound Security landing page: hard offset shadows,
    framed panels, a stepped aurora skyline and a receding grid floor. Display
-   text stays JetBrains Mono (the pixel face was tried and dropped as too heavy). Colors stay inside the polar void palette declared in
-   layouts/partials/extended_head.html (--tp-*). Everything here is additive;
+   text is Barlow Condensed (--font-display) on titles and JetBrains Mono on
+   chrome; a pixel face was tried and dropped as too heavy. Colors stay inside
+   the polar void palette in assets/css/tokens.css (--tp-*, --px-*). Everything here is additive;
    the backdrop lives in layouts/partials/vapor-bg.html + assets/js/vapor.js.
    ========================================================================== */
 
 :root {
-  --px-font: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --px-frame: #E6EEF2;                      /* light frame, like the inspo panel */
-  --px-frame-dim: rgba(230, 238, 242, 0.14);
-  --px-shadow: #05070B;                     /* hard offset shadow color */
-  --px-grid: rgba(124, 200, 217, 0.32);
-  --px-glow: rgba(124, 200, 217, 0.5);
-  --px-red-glow: rgba(229, 86, 106, 0.45);
-  --px-panel: rgba(20, 27, 38, 0.84);       /* --tp-bg-secondary at 84% */
-  --px-panel-deep: rgba(9, 12, 18, 0.88);   /* --tp-bg at 88% */
-  --tp-muted: #9AA8B8;
-  --tp-ok: #8FD3A8;
-  --tp-warn: #EBCB8B;
+  /* --px-* frame/shadow/glow/panel values and --tp-aurora-* come from tokens.css. */
+  --px-font: var(--font-mono);
 }
 
 /* ---------------------------------------------------------------- backdrop */
@@ -30,12 +21,12 @@
   overflow: hidden;
   pointer-events: none;
   background: linear-gradient(180deg,
-    #05070B 0%,
-    #090C12 38%,
-    #141B26 58%,
+    var(--tp-bg-header) 0%,
+    var(--tp-bg) 38%,
+    var(--tp-bg-secondary) 58%,
     #1C2534 60%,
-    #090C12 61%,
-    #05070B 100%);
+    var(--tp-bg) 61%,
+    var(--tp-bg-header) 100%);
 }
 .vapor__sky,
 .vapor__stars {
@@ -151,7 +142,7 @@ html {
   gap: 12px;
 }
 .logo__img {
-  height: 2.4em;
+  height: 2.5em; /* 40px: the design system's minimum for the full illustration */
   image-rendering: auto;
 }
 .logo__wordmark {
@@ -163,7 +154,7 @@ html {
   font-family: var(--px-font) !important;
   font-weight: 700;
   font-size: 1.05rem;
-  color: #FFFFFF;
+  color: var(--tp-fg-variant);
   letter-spacing: 0.02em;
   text-shadow: 2px 2px 0 var(--px-shadow);
 }
@@ -189,15 +180,15 @@ html {
 }
 
 .navigation-menu__inner > li > a {
-  color: var(--tp-muted) !important;
+  color: var(--tp-fg-secondary) !important;
   font-size: 0.95rem;
   padding: 6px 2px;
 }
 .navigation-menu__inner > li > a:hover {
-  color: #FFFFFF !important;
+  color: var(--tp-fg-variant) !important;
 }
 .navigation-menu__inner > li.active > a {
-  color: #FFFFFF !important;
+  color: var(--tp-fg-variant) !important;
 }
 .navigation-menu__inner > li.active > a::before {
   content: "\25B8\00a0";
@@ -236,7 +227,7 @@ html {
   box-shadow: 4px 4px 0 var(--px-shadow), 0 0 18px var(--px-glow);
 }
 .px-btn--primary:hover {
-  background: #8FD6E6;
+  background: var(--tp-accent-bright);
   box-shadow: 6px 6px 0 var(--px-shadow), 0 0 22px var(--px-glow);
 }
 .px-btn--primary::before {
@@ -253,7 +244,7 @@ html {
   text-decoration: none !important;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--tp-muted) !important;
+  color: var(--tp-fg-secondary) !important;
   background: var(--px-panel);
   border: 2px solid var(--px-frame-dim);
   padding: 9px 14px;
@@ -261,14 +252,14 @@ html {
   transition: border-color 80ms, color 80ms;
 }
 .px-chip:hover {
-  color: #FFFFFF !important;
+  color: var(--tp-fg-variant) !important;
   border-color: var(--tp-red);
   box-shadow: 3px 3px 0 var(--px-shadow), 0 0 10px var(--px-red-glow);
 }
 .px-chip b { font-weight: 700; }
 .px-chip--p1 b { color: var(--tp-red); }
-.px-chip--p2 b { color: var(--tp-ok); }
-.px-chip--p3 b { color: var(--tp-warn); }
+.px-chip--p2 b { color: var(--tp-success); }
+.px-chip--p3 b { color: var(--tp-warning); }
 
 .px-prompt {
   display: inline-block;
@@ -298,12 +289,12 @@ html {
   scroll-margin-top: 24px;
 }
 .section-head__title {
-  font-family: var(--px-font);
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.75rem;
-  letter-spacing: 0.04em;
+  font-size: 1.625rem;
+  letter-spacing: 0;
   margin: 0;
-  color: #FFFFFF;
+  color: var(--tp-fg-variant);
   text-shadow: 3px 3px 0 var(--px-shadow), 0 0 12px var(--px-glow);
 }
 .section-head__chips {
@@ -329,15 +320,15 @@ html {
   box-shadow: 5px 5px 0 var(--px-shadow), 0 0 14px var(--px-red-glow);
 }
 .posts .post.on-list .post-title {
-  font-family: var(--px-font);
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.3rem;
-  line-height: 1.4;
+  font-size: 1.625rem;
+  line-height: 1.3;
   margin: 0 0 10px;
 }
 .posts .post.on-list .post-content {
   margin-top: 18px;
-  color: var(--tp-muted);
+  color: var(--tp-fg-secondary);
 }
 .posts .post.on-list .post-content p { margin-bottom: 0; }
 
@@ -392,14 +383,14 @@ a.read-more:hover { color: var(--tp-red); }
   }
 }
 .content > .post:not(.on-list) .post-title {
-  font-family: var(--px-font);
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.9rem;
-  line-height: 1.35;
+  font-size: 2.625rem;
+  line-height: 1.3;
   text-shadow: 3px 3px 0 var(--px-shadow), 0 0 12px var(--px-glow);
 }
 @media (max-width: 684px) {
-  .content > .post:not(.on-list) .post-title { font-size: 1.35rem; }
+  .content > .post:not(.on-list) .post-title { font-size: 2rem; }
 }
 .table-of-contents {
   border: 2px solid var(--px-frame-dim);
@@ -437,7 +428,7 @@ pre, .code-toolbar {
 }
 .microblog-sidebar__prompt::before {
   content: "[\2713] ";
-  color: var(--tp-ok);
+  color: var(--tp-success);
 }
 
 /* -------------------------------------------------------------- notes list */
@@ -445,9 +436,9 @@ pre, .code-toolbar {
   margin-top: 40px;
 }
 .micro-list__header h1 {
-  font-family: var(--px-font);
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 2rem;
+  font-size: 2.625rem;
   text-shadow: 3px 3px 0 var(--px-shadow), 0 0 12px var(--px-glow);
 }
 .micro-list__description {
@@ -481,12 +472,12 @@ pre, .code-toolbar {
   background: transparent;
   border-top: 2px solid var(--tp-divider);
   margin-top: 40px;
-  color: var(--tp-muted);
+  color: var(--tp-fg-secondary);
   font-size: 0.85rem;
 }
 .footer .copyright--user::before {
   content: "$\00a0";
-  color: var(--tp-ok);
+  color: var(--tp-success);
 }
 .footer .copyright--user::after {
   content: "";
@@ -495,6 +486,6 @@ pre, .code-toolbar {
   height: 1em;
   margin-left: 6px;
   vertical-align: text-bottom;
-  background: var(--tp-ok);
+  background: var(--tp-success);
   animation: tp-blink 1s step-end infinite;
 }

@@ -1,36 +1,53 @@
-/* Typewriter cadence — theme uses -0.02em, design system uses +0.06em */
+/* Type. Faces come from tokens.css: --font-body / --font-mono is JetBrains Mono,
+   --font-display is Barlow Condensed (headings only; condensed type tires the
+   eye over paragraphs, so prose never uses it). */
+
+/* Typewriter cadence on chrome: the theme uses -0.02em, the design system +0.06em */
 body {
   letter-spacing: 0.06em;
 }
 
-/* Blockquote — cyan left border + oversized quote glyph */
+/* Links: cyan underline at rest, cyan text on hover */
+a {
+  text-decoration-color: var(--tp-accent);
+  text-underline-offset: 3px;
+  transition: color 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+a:hover {
+  color: var(--tp-accent);
+}
+
+/* Blockquote: cyan left border + oversized quote glyph */
 blockquote {
   border-top: none !important;
   border-bottom: none !important;
-  border-left: 3px solid #7CC8D9;
+  border-left: 3px solid var(--tp-info);
   margin: 40px 0;
   padding: 12px 20px;
   position: relative;
-  color: #9AA8B8;
+  color: var(--tp-fg-secondary);
 }
 blockquote::before {
   content: "\201C";
-  font-family: Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 3.875rem;
   position: absolute;
   left: -40px;
   top: -20px;
-  color: #7CC8D9;
+  color: var(--tp-info);
 }
 blockquote p:first-of-type::before {
   display: none !important;
 }
 
-/* Heading type scale — proper hierarchy from design system */
+/* Headings: Barlow Condensed 700, lowercase, design-system scale 42 / 26 / 22 / 18 */
 h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
   line-height: 1.3;
+  letter-spacing: 0;
   text-transform: lowercase;
-  color: #ffffff;
+  color: var(--tp-fg-variant);
 }
 h1 { font-size: 2.625rem; }
 h2 { font-size: 1.625rem; }

@@ -31,7 +31,7 @@
   align-items: center;
   gap: 10px;
   /* Outlined badge: dark fill, thin polaris border */
-  background: #141B26;
+  background: var(--tp-bg-secondary);
   border: 1px solid var(--accent);
   color: var(--accent);
   padding: 5px 10px;
@@ -55,10 +55,10 @@
 /* Menu links — white default, red on hover only */
 .navigation-menu a,
 .menu a {
-  color: #E6EEF2 !important;
+  color: var(--tp-fg) !important;
   text-decoration: none;
 }
 .navigation-menu a:hover,
 .menu a:hover {
-  color: #7CC8D9 !important;
+  color: var(--tp-accent) !important;
 }

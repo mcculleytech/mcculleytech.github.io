@@ -25,12 +25,24 @@
   src: url("/fonts/JetBrainsMono-Bold.woff2") format("woff2");
 }
 
-/* Override the theme's Fira Code with JetBrains Mono everywhere */
+/* Barlow Condensed Bold: headings only (typography.css). Latin subset from
+   Fontsource, SIL OFL 1.1, license beside it in /fonts. The 400/500/600 cuts the
+   design system ships are not used by any site rule, so they are not shipped. */
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/BarlowCondensed-Bold.woff2") format("woff2");
+}
+
+/* Override the theme's Fira Code with JetBrains Mono everywhere (headings are
+   re-set to --font-display in typography.css) */
 body,
 code, kbd,
 pre, pre code,
 .logo__text,
 .menu a,
 .footer {
-  font-family: "JetBrains Mono", ui-monospace, Consolas, Monaco, "Ubuntu Mono", monospace !important;
+  font-family: var(--font-body) !important;
 }

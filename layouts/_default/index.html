@@ -30,7 +30,7 @@
     {{ range $paginator.Pages }}
       <article class="post on-list">
         <h1 class="post-title">
-          <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+          <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
         </h1>
 
         <div class="post-meta">
@@ -49,7 +49,7 @@
         {{ if .Params.tags }}
           <span class="post-tags">
             {{ range .Params.tags }}
-            <a href="{{ (urls.JoinPath "tags" (urlize .) "/") | absLangURL }}">
+            <a href="{{ (urls.JoinPath "tags" (urlize .) "/") | relLangURL }}">
               {{- . -}}
             </a>
             {{ end }}

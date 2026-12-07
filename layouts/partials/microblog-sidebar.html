@@ -16,14 +16,15 @@
             </time>
             <span class="microblog-sidebar__permalink-icon" aria-hidden="true">#</span>
           </a>
-          {{ $paras := split .Content "</p>" }}
-          {{ $hasCitation := and (gt (len $paras) 1) (in (index $paras 0) "<a ") }}
-          {{ if $hasCitation }}
-            {{ $citation := printf "%s</p>" (index $paras 0) }}
-            {{ $bodyHtml := delimit (after 1 $paras) "</p>" }}
-            <div class="microblog-sidebar__citation">{{ $citation | safeHTML }}</div>
+          {{ if .Title }}
+            <div class="microblog-sidebar__citation">
+              <p><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>{{ with .Params.attribution }} — {{ . }}{{ end }}</p>
+              {{ with .Params.source }}
+                <p class="microblog-sidebar__source">source: <a href="{{ . }}" target="_blank" rel="noopener">{{ (urls.Parse .).Host | strings.TrimPrefix "www." }}</a></p>
+              {{ end }}
+            </div>
             <a href="{{ .RelPermalink }}" class="microblog-sidebar__take">
-              {{ $bodyHtml | plainify | htmlUnescape | truncate 120 }}
+              {{ .Plain | htmlUnescape | truncate 120 }}
             </a>
           {{ else }}
             <a href="{{ .RelPermalink }}" class="microblog-sidebar__take">

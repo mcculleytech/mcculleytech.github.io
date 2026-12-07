@@ -15,7 +15,7 @@ theme = "re-terminal"
   themeColor = "red"
 
   # if you set this to 0, only submenu trigger will be visible
-  showMenuItems = 4
+  showMenuItems = 5
 
   # show selector to switch language
   showLanguageSelector = false
@@ -100,19 +100,28 @@ theme = "re-terminal"
 
     [languages.en.menu]
       [[languages.en.menu.main]]
+        identifier = "home"
+        weight = 1
+        name = "home"
+        url = "/"
+      [[languages.en.menu.main]]
         identifier = "about"
+        weight = 2
         name = "about"
         url = "/about"
       [[languages.en.menu.main]]
         identifier = "hackerspace"
+        weight = 4
         name = "hackerspace"
         url = "https://sodakhacker.space"
       [[languages.en.menu.main]]
         identifier = "github"
+        weight = 3
         name = "github"
         url = "https://github.com/mcculleytech"
       [[languages.en.menu.main]]
         identifier = "northbound"
+        weight = 5
         name = "northbound"
         url = "https://northboundsecurity.com/"
 

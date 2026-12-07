@@ -108,7 +108,17 @@
   color: var(--accent) !important;
   border-color: var(--accent) !important;
 }
-.microblog-sidebar__citation a::after {
+
+.microblog-sidebar__source {
+  font-size: 0.75rem;
+  font-weight: 400;
+  margin-top: 2px !important;
+}
+.microblog-sidebar__source a {
+  font-weight: 400 !important;
+  border-bottom: none !important;
+}
+.microblog-sidebar__source a::after {
   content: " ↗";
   font-size: 0.75em;
   opacity: 0.6;
@@ -212,6 +222,21 @@
 }
 .micro-entry__title a:hover {
   color: var(--accent) !important;
+}
+.micro-entry__attribution {
+  font-weight: 400;
+  color: var(--tp-fg-soft);
+}
+
+.micro-entry__source {
+  margin: 0 0 12px 0;
+  font-size: 0.85rem;
+  color: var(--tp-fg-soft);
+}
+.micro-entry__source a::after {
+  content: " ↗";
+  font-size: 0.75em;
+  opacity: 0.6;
 }
 
 .micro-entry__content {

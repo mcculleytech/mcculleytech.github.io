@@ -5,8 +5,13 @@
         {{ .Date.Format "2006-01-02 15:04" }}
       </time>
     </div>
-    {{ with .Title }}
-      <h1 class="micro-entry__title">{{ . | markdownify }}</h1>
+    {{ if .Title }}
+      <h1 class="micro-entry__title">
+        {{ .Title | markdownify }}{{ with .Params.attribution }} <span class="micro-entry__attribution">— {{ . }}</span>{{ end }}
+      </h1>
+    {{ end }}
+    {{ with .Params.source }}
+      <p class="micro-entry__source">source: <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a></p>
     {{ end }}
     <div class="micro-entry__content">
       {{ .Content }}

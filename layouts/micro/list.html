@@ -20,8 +20,10 @@
             <span class="micro-entry__permalink-icon" aria-hidden="true">#</span>
           </a>
         </div>
-        {{ with .Title }}
-          <h2 class="micro-entry__title"><a href="{{ $.RelPermalink }}">{{ . | markdownify }}</a></h2>
+        {{ if .Title }}
+          <h2 class="micro-entry__title">
+            <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>{{ with .Params.attribution }} <span class="micro-entry__attribution">— {{ . }}</span>{{ end }}
+          </h2>
         {{ end }}
         <div class="micro-entry__content">
           {{ .Content }}

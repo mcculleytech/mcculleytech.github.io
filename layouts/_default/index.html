@@ -6,13 +6,12 @@
   {{ end }}
   <header class="section-head" id="posts">
     <div>
-      <p class="px-prompt">latest transmissions</p>
       <h2 class="section-head__title">posts</h2>
     </div>
     <nav class="section-head__chips" aria-label="Sections">
-      <a class="px-chip px-chip--p1" href="{{ "/posts/" | relURL }}"><b>P1</b> &middot; posts</a>
-      <a class="px-chip px-chip--p2" href="{{ "/micro/" | relURL }}"><b>P2</b> &middot; notes</a>
-      <a class="px-chip px-chip--p3" href="{{ "/tags/" | relURL }}"><b>P3</b> &middot; tags</a>
+      <a class="px-chip px-chip--posts" href="{{ "/posts/" | relURL }}">posts</a>
+      <a class="px-chip px-chip--notes" href="{{ "/micro/" | relURL }}">notes</a>
+      <a class="px-chip px-chip--tags" href="{{ "/tags/" | relURL }}">tags</a>
     </nav>
   </header>
 

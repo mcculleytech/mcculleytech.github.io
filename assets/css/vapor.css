@@ -244,39 +244,23 @@ html {
   text-decoration: none !important;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--tp-fg-secondary) !important;
+  /* Each chip carries its own accent via --chip: text and frame in
+     the accent at rest, filled with it on hover. */
+  --chip: var(--tp-red);
+  color: var(--chip) !important;
   background: var(--px-panel);
-  border: 2px solid var(--px-frame-dim);
+  border: 2px solid var(--chip);
   padding: 9px 14px;
   box-shadow: 3px 3px 0 var(--px-shadow);
-  transition: border-color 80ms, color 80ms;
+  transition: background-color 80ms, color 80ms;
 }
 .px-chip:hover {
-  color: var(--tp-fg-variant) !important;
-  border-color: var(--tp-red);
-  box-shadow: 3px 3px 0 var(--px-shadow), 0 0 10px var(--px-red-glow);
+  color: var(--px-shadow) !important;
+  background: var(--chip);
 }
-.px-chip b { font-weight: 700; }
-.px-chip--p1 b { color: var(--tp-red); }
-.px-chip--p2 b { color: var(--tp-success); }
-.px-chip--p3 b { color: var(--tp-warning); }
-
-.px-prompt {
-  display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--tp-red);
-  margin: 0 0 10px -8px;
-  padding: 4px 10px 4px 8px;
-  letter-spacing: 0.04em;
-  /* Dark backing so the line reads over the aurora band. */
-  background: rgba(5, 7, 11, 0.82);
-  border-left: 3px solid var(--tp-red);
-  text-shadow: 1px 1px 0 var(--px-shadow);
-}
-.px-prompt::before {
-  content: "\203A\00a0";
-}
+.px-chip--posts { --chip: var(--tp-red); }
+.px-chip--notes { --chip: var(--tp-success); }
+.px-chip--tags  { --chip: var(--tp-warning); }
 
 /* ---------------------------------------------------------- section header */
 .section-head {

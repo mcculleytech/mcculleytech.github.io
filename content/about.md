@@ -50,30 +50,43 @@ If you'd like to contract some work, visit [Northbound Security](https://northbo
 
 ## certifications
 
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="a688c239-9846-49e6-9df5-353c49057516" data-share-badge-host="https://www.credly.com"></div>
+<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="a688c239-9846-49e6-9df5-353c49057516" data-share-badge-host="https://www.credly.com" role="img" aria-label="CompTIA A+ ce certification badge" title="CompTIA A+ ce"></div>
 
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="8ad94de6-a6a5-4c34-a805-f5e6b777d5a9" data-share-badge-host="https://www.credly.com"></div>
+<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="8ad94de6-a6a5-4c34-a805-f5e6b777d5a9" data-share-badge-host="https://www.credly.com" role="img" aria-label="CompTIA Network+ ce certification badge" title="CompTIA Network+ ce"></div>
 
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="6f85471e-0857-418e-8897-5d9630b47570" data-share-badge-host="https://www.credly.com"></div>
+<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="6f85471e-0857-418e-8897-5d9630b47570" data-share-badge-host="https://www.credly.com" role="img" aria-label="CompTIA Security+ ce certification badge" title="CompTIA Security+ ce"></div>
 
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="685b5d33-b59b-43b9-a087-20990fc52128" data-share-badge-host="https://www.credly.com"></div>
+<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="685b5d33-b59b-43b9-a087-20990fc52128" data-share-badge-host="https://www.credly.com" role="img" aria-label="CompTIA Linux+ ce certification badge" title="CompTIA Linux+ ce"></div>
 
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="b2622dc2-452a-4579-a5db-d9baa52c4228" data-share-badge-host="https://www.credly.com"></div>
+<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="b2622dc2-452a-4579-a5db-d9baa52c4228" data-share-badge-host="https://www.credly.com" role="img" aria-label="CompTIA Secure Infrastructure Specialist (CSIS) certification badge" title="CompTIA Secure Infrastructure Specialist (CSIS)"></div>
 
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="8b9e3bf7-2c03-4f0f-bb4e-996cf48a529f" data-share-badge-host="https://www.credly.com"></div>
+<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="8b9e3bf7-2c03-4f0f-bb4e-996cf48a529f" data-share-badge-host="https://www.credly.com" role="img" aria-label="CompTIA Linux Network Professional (CLNP) certification badge" title="CompTIA Linux Network Professional (CLNP)"></div>
 
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="88be3e32-dc52-4c65-9820-e24977bd85a5" data-share-badge-host="https://www.credly.com"></div>
+<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="88be3e32-dc52-4c65-9820-e24977bd85a5" data-share-badge-host="https://www.credly.com" role="img" aria-label="CompTIA IT Operations Specialist (CIOS) certification badge" title="CompTIA IT Operations Specialist (CIOS)"></div>
 
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="88dab31a-431a-4e86-ac2e-c1aae23c5f4e" data-share-badge-host="https://www.credly.com"></div>
+<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="88dab31a-431a-4e86-ac2e-c1aae23c5f4e" data-share-badge-host="https://www.credly.com" role="img" aria-label="CompTIA Systems Support Specialist (CSSS) certification badge" title="CompTIA Systems Support Specialist (CSSS)"></div>
 
 <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
 
 <div style="display:flex; gap:1rem; align-items:center;">
-  <img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/127337054" width="150" alt="TCM Security Practical Junior Penetration Tester (PJPT) certification badge">
-  <img src="https://eu.api.accredible.com/v1/frontend/credential_website_embed_image/badge/15559937" width="150" alt="Zero-Point Security Certified Red Team Operator (CRTO) certification badge">
+  <a href="https://www.credential.net/127337054" title="TCM Security Practical Junior Penetration Tester (PJPT)"><img src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/127337054" width="150" alt="TCM Security Practical Junior Penetration Tester (PJPT) certification badge"></a>
+  <a href="https://eu.credential.net/15559937" title="Zero-Point Security Certified Red Team Operator (CRTO)"><img src="https://eu.api.accredible.com/v1/frontend/credential_website_embed_image/badge/15559937" width="150" alt="Zero-Point Security Certified Red Team Operator (CRTO) certification badge"></a>
 </div>
 
-Hack The Box: [trashpanda99](https://profile.hackthebox.com/profile/019c7784-22c4-72dd-b195-3776098e7371) · Master rank · Zephyr Pro Lab (Nov 2025)
+Offensive security:
+
+- [CRTO](https://eu.credential.net/15559937) · Certified Red Team Operator · Zero-Point Security
+- [PJPT](https://www.credential.net/127337054) · Practical Junior Penetration Tester · TCM Security
+
+CompTIA:
+
+- [Security+ ce](https://www.credly.com/badges/6f85471e-0857-418e-8897-5d9630b47570)
+- [Linux+ ce](https://www.credly.com/badges/685b5d33-b59b-43b9-a087-20990fc52128)
+- [Network+ ce](https://www.credly.com/badges/8ad94de6-a6a5-4c34-a805-f5e6b777d5a9)
+- [A+ ce](https://www.credly.com/badges/a688c239-9846-49e6-9df5-353c49057516)
+- Stackable: [Secure Infrastructure Specialist (CSIS)](https://www.credly.com/badges/b2622dc2-452a-4579-a5db-d9baa52c4228) · [Linux Network Professional (CLNP)](https://www.credly.com/badges/8b9e3bf7-2c03-4f0f-bb4e-996cf48a529f) · [IT Operations Specialist (CIOS)](https://www.credly.com/badges/88be3e32-dc52-4c65-9820-e24977bd85a5) · [Systems Support Specialist (CSSS)](https://www.credly.com/badges/88dab31a-431a-4e86-ac2e-c1aae23c5f4e)
+
+Hack The Box: [trashpanda99](https://profile.hackthebox.com/profile/019c7784-22c4-72dd-b195-3776098e7371) · Master II (Lvl 66) · Zephyr Pro Lab (Nov 2025)
 
 ## trainings
 - Mandiant Creative Red Team
